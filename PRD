@@ -1,0 +1,286 @@
+# 📄 PRD: AI Microdrama Dubbing Pipeline (MVP)
+
+## 🧠 1. Objective
+
+Build an automated pipeline that:
+- Takes a local short-form Korean or Chinese drama video
+- Translates dialogue into natural English
+- Generates English dubbed audio aligned to original timing
+- Preserves original background audio (music + SFX)
+- Outputs a watchable dubbed video
+
+---
+
+## 🎯 2. Success Criteria
+
+### Core Success
+- End-to-end pipeline runs with a single command
+- Output video is:
+  - understandable
+  - timing-aligned (±500ms)
+  - retains background audio
+- No manual editing required
+
+### Quality Bar
+- Dialogue intelligible and natural
+- Background not overpowering dialogue
+- Minimal audio artifacts
+
+### Performance
+- < 3 minutes processing time per 1-minute video
+
+---
+
+## 👤 3. User Persona
+
+Primary:
+- Solo developer (you)
+
+Future:
+- Content creators
+- Automation pipelines
+
+---
+
+## 🧩 4. Scope
+
+### ✅ Included
+- Local MP4 input only
+- Korean OR Chinese input
+- English output
+- Multi-speaker support (male/female mapping)
+- Background audio preservation
+- Structured logging
+- Fully API-driven pipeline
+
+### ❌ Not Included (MVP)
+- Lip sync
+- Character voice cloning
+- UI/dashboard
+- Scene editing
+- Multi-language output
+
+---
+
+## ⚙️ 5. Architecture
+
+### Pipeline Overview
+
+1. Extract audio from video
+2. Separate audio (dialogue vs background)
+3. Transcribe dialogue
+4. Detect speakers
+5. Translate text
+6. Generate TTS per segment
+7. Align timing
+8. Stitch audio
+9. Mix with background
+10. Replace video audio
+
+---
+
+## 🔧 6. Functional Requirements
+
+### 6.1 Video Input
+- Input: local `.mp4`
+- Validate file exists and is readable
+
+---
+
+### 6.2 Audio Extraction (ffmpeg)
+
+```bash
+ffmpeg -i input.mp4 -q:a 0 -map a audio.wav
+6.3 Audio Separation (LALAL.AI)
+
+Input:
+
+audio.wav
+
+Output:
+
+vocals.wav
+background.wav
+
+Requirements:
+
+Async job handling
+Retry on failure
+6.4 Speech-to-Text (Deepgram)
+
+Input:
+
+vocals.wav
+
+Output:
+
+Transcript
+Word-level timestamps
+Speaker labels (diarization)
+6.5 Speaker Assignment
+
+Process:
+
+Group segments by speaker
+Map speakers to:
+male_voice
+female_voice
+
+Heuristic:
+
+Use speaker clustering or audio pitch detection
+6.6 Translation (DeepL)
+
+Input:
+
+Segment text
+
+Output:
+
+English translation
+
+Constraints:
+
+Preserve segmentation
+No merging of segments
+Default: literal translation
+6.7 Optional Rewrite (Future Toggle)
+LLM rewrite for:
+shortening long lines
+improving dramatic tone
+6.8 Text-to-Speech (ElevenLabs)
+
+Input:
+
+Translated segments
+
+Output:
+
+Audio per segment
+
+Requirements:
+
+Consistent voice per speaker
+Adjustable style/emotion
+Store duration metadata
+6.9 Timing Alignment
+
+For each segment:
+
+Compare original vs generated duration
+
+Adjust:
+
+Speed up (max ~1.15x)
+Pad silence if too short
+Retry translation if too long
+6.10 Audio Stitching
+Combine all segments into one timeline
+Maintain original timing offsets
+6.11 Audio Mixing (ffmpeg)
+ffmpeg -i background.wav -i tts.wav \
+-filter_complex "[0:a]volume=0.5[a0];[a0][1:a]amix=inputs=2:duration=longest" \
+output_audio.wav
+6.12 Video Output
+ffmpeg -i input.mp4 -i output_audio.wav \
+-c:v copy -map 0:v:0 -map 1:a:0 output.mp4
+🧠 7. Non-Functional Requirements
+Logging
+
+Each step logs:
+
+step name
+input/output files
+duration
+status
+retries
+estimated cost
+Reliability
+Retry API calls
+Fail gracefully
+Save intermediate files
+Modularity
+Each step isolated in its own module
+🗂️ 8. Project Structure
+project/
+  main.py
+  config.py
+  logger.py
+
+  01_extract_audio.py
+  02_separate_audio_lalal.py
+  03_transcribe_deepgram.py
+  04_assign_speakers.py
+  05_translate_deepl.py
+  06_tts_elevenlabs.py
+  07_align_segments.py
+  08_stitch_audio.py
+  09_mix_audio_ffmpeg.py
+  10_mux_video_ffmpeg.py
+
+  utils/
+    audio.py
+    ffmpeg.py
+    timing.py
+    costing.py
+💸 9. Cost Estimates (per 1-minute video)
+Component	Cost
+Deepgram	~$0.004
+DeepL	~$0 (free tier)
+ElevenLabs	~$0.02
+LALAL	~$0.50–$1.00
+Total:
+
+~$0.55 – $1.05 per video
+
+⚠️ 10. Risks & Mitigations
+Audio Separation Imperfections
+Lower background volume
+Optional denoise
+Timing Drift
+Strict alignment loop
+Cap speed adjustments
+Flat Dialogue
+Future rewrite pass
+Tune TTS style
+API Failures
+Retry logic
+Fallback logging
+📊 11. Metrics
+Processing time per video
+Cost per video
+Avg timing deviation (ms)
+% segments needing adjustment
+Success rate
+🚀 12. Milestones
+Phase 1
+Audio extraction + transcription
+Phase 2
+Translation + TTS
+Phase 3
+LALAL integration
+Phase 4
+Mixing + final output
+🔮 13. Future Extensions
+Lip sync (Wav2Lip)
+Character voice cloning
+LLM dialogue rewriting
+Auto publishing
+Multi-language output
+Viral clip detection
+💡 Final Note
+
+This MVP is not just a tool — it is a content pipeline.
+
+The key advantage:
+
+preserving original sound design while replacing dialogue
+
+This creates a much higher perceived quality than most existing solutions.
+
+
+---
+
+If you want next step, I can:
+- turn this into a **working Python scaffold (with stubbed API calls)**
+- or give you a **.env + config setup + rate limiter + retry wrapper** so you can start coding immediately.

@@ -1,0 +1,4 @@
+[tool.pytest.ini_options]
+markers = [
+    "integration: end-to-end tests requiring real API keys (skip unless RUN_INTEGRATION_TESTS=1)",
+]

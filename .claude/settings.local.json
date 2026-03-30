@@ -1,0 +1,39 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git branch:*)",
+      "Bash(git push:*)",
+      "WebSearch",
+      "WebFetch(domain:www.lalal.ai)",
+      "WebFetch(domain:developers.deepgram.com)",
+      "WebFetch(domain:github.com)",
+      "Bash(echo:*)",
+      "Bash(\"C:/Users/leeha/AppData/Local/CapCut/Apps/7.1.0.2881/ffmpeg.exe\" -version)",
+      "Bash(ls:*)",
+      "Bash(\"C:/Users/leeha/AppData/Local/CapCut/Apps/7.1.0.2881/ffmpeg.exe\" -encoders)",
+      "Bash(\"C:/Users/leeha/AppData/Local/CapCut/Apps/7.1.0.2881/ffmpeg.exe\":*)",
+      "Bash(python -c \"import wave; print\\(''wave module available''\\)\")",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Bash(\"C:/Users/leeha/AppData/Local/CapCut/Apps/7.1.0.2881/ffmpeg.exe\" -decoders)",
+      "Bash(\"C:/Users/leeha/AppData/Local/CapCut/Apps/7.1.0.2881/ffmpeg.exe\" -formats)",
+      "Bash(pip:*)",
+      "Bash(pip index:*)",
+      "Bash(python -m pip:*)",
+      "Bash(python:*)",
+      "Bash(where:*)",
+      "Bash(\"C:/Users/leeha/AppData/Local/CapCut/Apps/7.1.0.2881/ffmpeg.exe\" -h)",
+      "Bash(ffmpeg:*)",
+      "Bash(cmd //c \"where /R C:\\\\Users\\\\leeha ffmpeg.exe\")",
+      "Bash(cmd //c:*)",
+      "Bash(\"/c/Users/leeha/AppData/Local/CapCut/Apps/7.1.0.2881/ffmpeg.exe\" -version)",
+      "Bash(winget install:*)",
+      "Bash(\"/c/Users/leeha/AppData/Local/Microsoft/WinGet/Links/ffmpeg.exe\" -version)",
+      "Bash(FFMPEG_DIR=\"/c/Users/leeha/AppData/Local/Microsoft/WinGet/Packages/Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe/ffmpeg-8.1-full_build/bin\":*)",
+      "Bash(\"$FFMPEG_DIR/ffmpeg.exe\" -version)",
+      "Bash(\"$FFMPEG_DIR/ffprobe.exe\" -version)",
+      "Bash(\"/c/Users/leeha/AppData/Local/Microsoft/WinGet/Packages/Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe/ffmpeg-8.1-full_build/bin/ffmpeg.exe\" -version)"
+    ]
+  }
+}
